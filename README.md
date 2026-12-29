@@ -4,7 +4,7 @@
 
 ## روابط مباشرة (جاهزة للهاتف)
 - **اللعب مباشرة في المتصفح:** https://mohamedlakehali24-alt.github.io/oued-harbil-driving-sim/
-- **تحميل ملف Android APK مباشرة (`v1.1.0` — 213 KB):** https://github.com/mohamedlakehali24-alt/oued-harbil-driving-sim/releases/latest/download/oued-harbil-driving-sim.apk
+- **تحميل ملف Android APK مباشرة (`v1.1.0` — 213 KB):** https://mohamedlakehali24-alt.github.io/oued-harbil-driving-sim/oued-harbil-driving-sim.apk
 
 ## طريقة التثبيت على Android
 1. اضغط على رابط تحميل **`oued-harbil-driving-sim.apk`**.
