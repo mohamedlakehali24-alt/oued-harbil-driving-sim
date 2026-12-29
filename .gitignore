@@ -1,0 +1,7 @@
+android/build/
+android/debug.keystore
+android/assets/
+*.idsig
+*.log
+__pycache__/
+.DS_Store

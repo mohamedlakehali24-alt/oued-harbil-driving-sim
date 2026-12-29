@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>وادي حربيل 3D — محاكي القيادة</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Start overlay -->
+  <div id="splash" class="splash">
+    <div class="splash-card">
+      <div class="splash-badge">RN 18 • وادي حربيل • ولاية المدية • v1.1</div>
+      <h1 class="splash-title">محاكي قيادة وادي حربيل</h1>
+      <p class="splash-sub">
+        خريطة حقيقية من OpenStreetMap مع تضاريس فعلية (447م–549م)، مسجد عمر بن عبد العزيز،
+        محطة الوقود، الطريق الوطني RN 18، حركة مرور حية، وأصوات محرك وفرامل.
+      </p>
+
+      <div class="splash-row">
+        <span class="label">الجودة:</span>
+        <button type="button" class="q-chip" data-q="low">منخفضة</button>
+        <button type="button" class="q-chip active" data-q="medium">متوسطة</button>
+        <button type="button" class="q-chip" data-q="high">عالية</button>
+      </div>
+
+      <div class="splash-row">
+        <span class="label">لون السيارة:</span>
+        <button type="button" class="color-swatch active" data-color="#e11d48" style="background:#e11d48" aria-label="أحمر"></button>
+        <button type="button" class="color-swatch" data-color="#f1f5f9" style="background:#f1f5f9" aria-label="أبيض"></button>
+        <button type="button" class="color-swatch" data-color="#0284c7" style="background:#0284c7" aria-label="أزرق"></button>
+        <button type="button" class="color-swatch" data-color="#94a3b8" style="background:#94a3b8" aria-label="فضي"></button>
+        <button type="button" class="color-swatch" data-color="#eab308" style="background:#eab308" aria-label="أصفر"></button>
+      </div>
+
+      <button type="button" id="btn-start" class="btn-start">ابدأ القيادة</button>
+      <div class="splash-hint">
+        الهاتف: أزرار لمس متعددة (يُفضّل الوضع الأفقي) • الحاسوب: WASD أو الأسهم، Space يدوي، H بوق، C كاميرا
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal top HUD -->
+  <div id="hud" class="hud hidden">
+    <div class="hud-top">
+      <!-- Speed & telemetry -->
+      <div class="hud-cluster speed-cluster">
+        <div class="speed-val"><span id="speed-num">0</span><small>كم/س</small></div>
+        <div class="gear-pill" id="gear-label">P</div>
+        <div class="coords-text" id="coords-label">36.2257°N 2.6305°E</div>
+      </div>
+
+      <!-- Quick landmark jumps & tools -->
+      <div class="hud-cluster actions-cluster">
+        <button type="button" class="hud-btn" id="btn-jump-mosque" title="الانتقال إلى المسجد">المسجد</button>
+        <button type="button" class="hud-btn" id="btn-jump-fuel" title="الانتقال إلى محطة الوقود">المحطة</button>
+        <button type="button" class="hud-btn" id="btn-reset" title="إعادة على الطريق RN 18">RN 18</button>
+        <button type="button" class="hud-btn" id="btn-cam" title="تغيير الكاميرا">كاميرا</button>
+        <button type="button" class="hud-btn" id="btn-sound" title="تشغيل/كتم الصوت">صوت</button>
+        <button type="button" class="hud-btn" id="btn-quality" title="تغيير الجودة">متوسطة</button>
+      </div>
+
+      <!-- Live minimap -->
+      <div class="minimap-wrap">
+        <canvas id="minimap" width="124" height="124"></canvas>
+        <div class="minimap-legend">
+          <span class="dot dot-mosque"></span>مسجد
+          <span class="dot dot-fuel"></span>وقود
+        </div>
+      </div>
+    </div>
+
+    <!-- Landmark proximity toast -->
+    <div id="landmark-toast" class="landmark-toast hidden"></div>
+
+    <!-- Soft boundary notice -->
+    <div id="boundary-toast" class="boundary-toast hidden">حدود المنطقة التجريبية — عد نحو RN 18</div>
+
+    <!-- Bottom touch controls -->
+    <div class="touch-controls">
+      <div class="pad-group pad-steer">
+        <button type="button" id="btn-horn" class="touch-btn horn-btn" aria-label="بوق">بوق</button>
+        <button type="button" id="btn-right" class="touch-btn steer-btn" aria-label="يمين">▶</button>
+        <button type="button" id="btn-left" class="touch-btn steer-btn" aria-label="يسار">◀</button>
+      </div>
+
+      <div class="pad-group pad-pedals">
+        <button type="button" id="btn-handbrake" class="touch-btn hb-btn" aria-label="فرامل يد">يدوي</button>
+        <button type="button" id="btn-brake" class="touch-btn brake-btn" aria-label="فرامل / رجوع">فرامل</button>
+        <button type="button" id="btn-gas" class="touch-btn gas-btn" aria-label="تسارع">بنزين</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="three.min.js"></script>
+  <script src="scene_data.js"></script>
+  <script src="game.js"></script>
+  <script src="features_v11.js"></script>
+</body>
+</html>
